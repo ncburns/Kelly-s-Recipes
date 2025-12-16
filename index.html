@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kelly&#x27;s Recipes: You&#x27;re Welcome</title>
+  <style>
+:root{
+  --bg0:#0b1020;
+  --panel: rgba(14, 22, 38, .72);
+  --panel2: rgba(14, 22, 38, .55);
+  --border: rgba(160, 190, 255, .12);
+  --text:#eaf0ff;
+  --muted: rgba(234,240,255,.72);
+  --accent:#8b5cf6;
+  --accent2:#22c55e;
+  --shadow: 0 18px 60px rgba(0,0,0,.55);
+  --radius: 18px;
+  --max: 1080px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--text);
+  background: #05070e;
+  overflow-x:hidden;
+}
+a{color:inherit; text-decoration:none}
+small{color:var(--muted)}
+/* Background */
+.bg{
+  position:fixed; inset:0; z-index:-2;
+  background:
+    radial-gradient(1200px 700px at 15% 25%, rgba(139,92,246,.10), transparent 55%),
+    radial-gradient(1000px 700px at 85% 30%, rgba(34,197,94,.08), transparent 55%),
+    radial-gradient(1100px 900px at 55% 85%, rgba(56,189,248,.09), transparent 60%),
+    linear-gradient(180deg, #05070e 0%, #070b16 35%, #05070e 100%);
+  filter:saturate(0.70) contrast(0.93) brightness(0.95);
+}
+.bg::after{
+  content:"";
+  position:absolute; inset:-30%;
+  background:
+    radial-gradient(900px 700px at 30% 30%, rgba(139,92,246,.10), transparent 60%),
+    radial-gradient(900px 700px at 70% 30%, rgba(34,197,94,.08), transparent 60%),
+    radial-gradient(1000px 900px at 50% 75%, rgba(59,130,246,.06), transparent 65%);
+  opacity:.35;
+  transform: translate3d(0,0,0);
+  animation: glow 26s ease-in-out infinite;
+}
+@keyframes glow{
+  0%   { transform: translate(-2%, -1%) scale(1.02); filter: brightness(0.98); opacity: .65; }
+  35%  { transform: translate(2%, 1%) scale(1.05);  filter: brightness(0.90); opacity: .55; }
+  65%  { transform: translate(1%, 2%) scale(1.06);  filter: brightness(0.90); opacity: .55; }
+  100% { transform: translate(-2%, -1%) scale(1.02); filter: brightness(0.98); opacity: .65; }
+}
+/* Layout */
+.wrap{max-width:var(--max); margin:0 auto; padding:22px 18px 70px;}
+.topbar{
+  display:flex; align-items:center; gap:14px;
+  padding:12px 12px;
+  position:sticky; top:0; z-index:10;
+  backdrop-filter: blur(16px);
+  background: linear-gradient(180deg, rgba(5,7,14,.78) 0%, rgba(5,7,14,.40) 100%);
+  border-bottom:1px solid rgba(160, 190, 255, .08);
+}
+.brand{
+  display:flex; align-items:center; gap:10px; min-width: 220px;
+}
+.logo{
+  width:26px; height:26px; border-radius:9px;
+  background: linear-gradient(135deg, rgba(139,92,246,1), rgba(34,197,94,1));
+  box-shadow: 0 10px 26px rgba(0,0,0,.35);
+}
+.brand .t{font-weight:800; letter-spacing:.2px; font-size:14px; line-height:1.05;}
+.brand .s{font-size:12px; color:var(--muted); margin-top:2px}
+.controls{display:flex; gap:10px; flex:1; justify-content:flex-end; align-items:center;}
+input[type="search"], select{
+  height:38px;
+  border-radius:12px;
+  background: rgba(10, 14, 26, .55);
+  border:1px solid rgba(160, 190, 255, .14);
+  color:var(--text);
+  padding:0 12px;
+  outline:none;
+}
+input[type="search"]{min-width: 360px; width: min(560px, 60vw);}
+select{min-width: 220px;}
+button{
+  height:38px;
+  border-radius:12px;
+  border:1px solid rgba(160, 190, 255, .16);
+  background: rgba(10, 14, 26, .55);
+  color:var(--text);
+  padding:0 12px;
+  cursor:pointer;
+}
+button:hover{border-color:rgba(160,190,255,.28)}
+.hero{
+  margin-top:20px;
+  background: var(--panel);
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding:28px 24px;
+  overflow:hidden;
+  position:relative;
+}
+.hero::before{
+  content:"";
+  position:absolute; inset:-1px;
+  background:
+    radial-gradient(900px 480px at 20% 35%, rgba(139,92,246,.45), transparent 62%),
+    radial-gradient(920px 520px at 88% 45%, rgba(34,197,94,.35), transparent 60%);
+  opacity:.9;
+  pointer-events:none;
+}
+.hero .inner{position:relative; display:grid; grid-template-columns: 1.5fr .9fr; gap:18px;}
+h1{margin:0; font-size:54px; line-height:1.02; letter-spacing:-.8px}
+.sub{margin-top:10px; color:var(--muted); font-size:14px}
+.pills{margin-top:16px; display:flex; flex-wrap:wrap; gap:10px}
+.pill{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:8px 10px;
+  border-radius:999px;
+  background: rgba(10, 14, 26, .55);
+  border:1px solid rgba(160, 190, 255, .16);
+  font-size:12px;
+}
+.hero .actions{margin-top:16px; display:flex; gap:10px; flex-wrap:wrap}
+.primary{background: linear-gradient(135deg, rgba(139,92,246,.95), rgba(34,197,94,.55)); border: none;}
+.primary:hover{filter: brightness(1.05)}
+.secondary{background: rgba(10,14,26,.65)}
+.sidecard{
+  align-self:center;
+  background: rgba(10,14,26,.50);
+  border:1px solid rgba(160,190,255,.14);
+  border-radius: 16px;
+  padding:14px;
+}
+.sidecard h3{margin:0 0 8px 0; font-size:13px; letter-spacing:.2px}
+.quicknav{display:block; font-size:12px; line-height:1.45; color:rgba(220,235,255,.80)}
+.quicknav a{display:inline; padding:0; border:0; background:transparent; color:rgba(220,235,255,.82)}
+.quicknav a:hover{text-decoration:underline}
+.section{
+  margin-top:16px;
+  background: rgba(10,14,26,.40);
+  border:1px solid rgba(160,190,255,.10);
+  border-radius: var(--radius);
+  padding:14px;
+}
+.section-head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:6px 6px 10px 6px;
+}
+.section-head h2{margin:0; font-size:16px}
+.section-head .hint{font-size:12px; color:var(--muted)}
+.toc{
+  display:grid; grid-template-columns: repeat(2, minmax(0,1fr));
+  gap:12px;
+}
+.toc-col{
+  border:1px solid rgba(160,190,255,.10);
+  background: rgba(10,14,26,.32);
+  border-radius: 16px;
+  padding:12px;
+}
+.toc-col h3{margin:0 0 8px 0; font-size:13px}
+.toc-col a{
+  display:block;
+  padding:6px 8px;
+  margin:2px 0;
+  border-radius:12px;
+  border:1px solid transparent;
+  color:var(--muted);
+  font-size:12px;
+}
+.toc-col a:hover{
+  border-color:rgba(160,190,255,.16);
+  color:var(--text);
+  background: rgba(10,14,26,.35);
+}
+.cat{
+  margin-top:18px;
+}
+.cat-title{
+  display:flex; align-items:baseline; justify-content:space-between;
+  gap:10px; padding:6px 4px 10px 4px;
+}
+.cat-title h2{margin:0; font-size:18px}
+.cat-title .count{color:var(--muted); font-size:12px}
+.grid{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:12px;
+}
+.card{
+  border:1px solid rgba(160,190,255,.12);
+  background: rgba(10,14,26,.42);
+  border-radius: 18px;
+  padding:14px;
+  box-shadow: 0 10px 32px rgba(0,0,0,.35);
+}
+.card-head{
+  display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+  margin-bottom:10px;
+}
+.card-head h3{margin:0; font-size:16px; line-height:1.15}
+.muted{color:var(--muted); font-size:12px}
+.mini-actions{display:flex; gap:8px; flex-wrap:wrap}
+.mini{height:30px; padding:0 10px; border-radius:10px; font-size:12px}
+.blocks{display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap:12px; align-items:start}
+.block{
+  border:1px solid rgba(160,190,255,.10);
+  background: rgba(10,14,26,.30);
+  border-radius: 14px;
+  padding:10px;
+}
+.block h4{
+  margin:0 0 8px 0;
+  font-size:13px;
+}
+ul,ol{margin:0; padding-left: 18px}
+li{margin:6px 0; color:rgba(234,240,255,.92); font-size:13px; line-height:1.35}
+.step-heading{
+  margin-top:10px;
+  font-weight:800;
+  font-size:13px;
+}
+.subheading{
+  margin-top:10px;
+  font-weight:800;
+  font-size:12px;
+  color:rgba(234,240,255,.86);
+}
+.note{
+  margin-top:10px;
+  color:rgba(234,240,255,.84);
+  font-size:12px;
+  line-height:1.4;
+  border-left:3px solid rgba(139,92,246,.35);
+  padding-left:10px;
+}
+.footer{
+  margin-top:20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+.hidden{display:none !important}
+@media (max-width: 920px){
+  .hero .inner{grid-template-columns: 1fr}
+  h1{font-size:44px}
+  .grid{grid-template-columns: 1fr}
+  .blocks{grid-template-columns: 1fr}
+  input[type="search"]{min-width: 0; width: 100%;}
+  .brand{min-width: 0}
+  .toc{grid-template-columns: 1fr}
+}
+@media print{
+  .topbar, .hero, .section#toc, .footer{display:none !important}
+  body{background:white !important; color:black !important}
+  .bg{display:none !important}
+  .wrap{max-width:none; padding:0}
+  .card, .block{background:white !important; color:black !important; border:1px solid #ddd !important; box-shadow:none !important}
+  a{color:black !important}
+}
+</style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo"></div>
+      <div>
+        <div class="t">Kelly&#x27;s Recipes: You&#x27;re Welcome</div>
+        <div class="s">If you don&#x27;t like it, make your own dinner!</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search recipes, ingredients, or steps..." />
+      <select id="category"></select>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="inner">
+        <div>
+          <h1>Kelly&#x27;s Recipes: You&#x27;re Welcome</h1>
+          <div class="sub">If you don&#x27;t like it, make your own dinner!</div>
+
+          <div class="pills">
+            <div class="pill"><b id="countRecipes">0</b>&nbsp;recipes</div>
+            <div class="pill"><b id="countCats">0</b>&nbsp;categories</div>
+            <div class="pill">Generated&nbsp;<b id="generated">2025-12-16</b></div>
+          </div>
+
+          <div class="actions">
+            <button class="primary" id="btnToc">Open table of contents</button>
+            <button class="secondary" id="btnPrint">Print visible recipes</button>
+          </div>
+
+          <div class="sub" style="margin-top:10px">
+            Tip: Use search to instantly filter. Click any recipe in the TOC to jump there.
+          </div>
+        </div>
+
+        <div class="sidecard">
+          <h3>Quick navigation</h3>
+          <div class="quicknav" id="quicknav"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="toc">
+      <div class="section-head">
+        <h2>Table of contents</h2>
+        </div>
+      <div class="toc" id="tocGrid"></div>
+    </section>
+
+    <div id="content"></div>
+
+    <div class="footer">
+      Merry Xmas 2025 - From one sexy beast to another!
+    </div>
+  </div>
+
+  <div id="toast" class="hidden" style="
+      position:fixed; left:50%; bottom:22px; transform:translateX(-50%);
+      padding:10px 12px; border-radius:12px; background: rgba(10,14,26,.78);
+      border:1px solid rgba(160,190,255,.18); color: var(--text);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35); font-size:12px; z-index:9999;
+    "></div>
+
+  <script id="recipe-data" type="application/json">{"meta":{"title":"Kelly's Recipes: You're Welcome","subtitle":"If you don't like it, make your own dinner!","generated":"2025-12-15"},"categories":[{"name":"Beef Recipes","slug":"beef-recipes","recipes":[{"title":"How to Velvet Ground Beef","slug":"how-to-velvet-ground-beef","ingredients":["1 Lb ground beef","1/2 Tsp baking soda","1 Tsp water"],"instructions":["Dissolve baking soda in water","Thoroughly mix into beef","Put in fridge for ~30-45 minutes","Rinse well in mesh or cheese cloth & pat dry","Why velvet? Helps break down proteins making meat softer"],"notes":[],"id":"beef-recipes--how-to-velvet-ground-beef","category":"Beef Recipes","categorySlug":"beef-recipes"},{"title":"Korean Beef Bowl","slug":"korean-beef-bowl","ingredients":["1/2 Cup packed brown sugar","1/2 Cup soy sauce","4 Tsp sesame oil","1/2-1 Tsp red pepper flakes","1/2 Tsp ground ginger","1 T veggie oil","3 Cloves minced garlic","1/4 Tsp sesame seeds (garnish)","2 Sliced green onions","1 Lb ground beef","Rice"],"instructions":["Whisk together sauce ingredients","Heat oil med/hi\u00b0 in skillet","Add garlic, stirring ~1m","Add beef & brown 4-6m","Drain excess fat","Stir in sauce & 1/2 green onions","Allow it to heat through ~2m","Serve over rice & garnish w/seeds & remaining green onions"],"notes":[],"id":"beef-recipes--korean-beef-bowl","category":"Beef Recipes","categorySlug":"beef-recipes"},{"title":"Meatloaf Recipe","slug":"meatloaf-recipe","ingredients":["1/2 Medium onion, diced","1 Tsp butter","2 Eggs","3/4 Cup milk","2/3 Cup bread crumbs","2 Lb ground beef","1 T ketchup","1 T chili sauce","1 1/2 Tsp italian seasoning","2 Tsp chopped parsley","1 Tsp kosher salt","1 Tsp pepper","1 Cup chili sauce (sauce)","1 Cup ketchup (sauce)","4 T brown sugar"],"instructions":["Preheat 350\u00b0 & spray baking dish w/Pam","Heat large skillet/pan M\u00b0","Cook onions, peppers, & ground beef ~16-8m","Make sure to drain well","Add garlic stir constantly 1m","Remove from heat","Stir in the rotel, beans, & seasoning","Spread mixture evenly into baking dish","While meat is cooking & combining: whisk cornmeal, flour, sugar, baking powder in large bowl","In separate bowl whisk milks, eggs, & butter","Make a well in center of flour mix","Pour wet mix & fold in cheese","Carefully spoon batter over the beef mix","Make sure to spread to edges","Bake 25-30m, cool for 15m","Add toppings & enjoy"],"notes":[],"id":"beef-recipes--meatloaf-recipe","category":"Beef Recipes","categorySlug":"beef-recipes"},{"title":"IN-N-OUT Burgers","slug":"in-n-out-burgers","ingredients":["1 Cup mayo","3 Oz ketchup","2 Tsp mustard","2 Tsp white vinegar","2 1/2 Oz dill pickle relish","1/4 Tsp salt","1 Tsp sugar","1 Lb ground beef","1/2 Onion diced","1 Tomato sliced","1 Head lettuce ripped into pieces","6-8 Slices american cheese","Fries & buns","Salt"],"instructions":["Grill onions","Make fries","Divide beef into 2oz balls","Flatten very thin patties","Toast buns & cook fries","Generously salt top of each patty","Put salted side down on skillet","Salt other side of patty","Cook ea. side 2m","Fold cheese","Put cheese on patty to melt","Assemble: 1) Sauce on bottom bun, 2) tomato, 3) lettuce, 4) cheesy patty, 5) grilled onions"],"notes":[],"id":"beef-recipes--in-n-out-burgers","category":"Beef Recipes","categorySlug":"beef-recipes"},{"title":"Crockpot Beef Bourguignon","slug":"crockpot-beef-bourguignon","ingredients":["3 Slices center cut bacon diced","1 1/2 Lb chuck 1\" cubes","2 T flour","1/2 Tsp onion powder","3/4 Tsp & 1/4 tsp kosher salt","1/2 Tsp pepper","2 1/2 Cups Cremini mushrooms halved or quartered","1 Cup fine chopped shallots","4 Cloves garlic sliced","1/4 Cup tomato paste","1/2 Cup dry red wine","1 1/2 Cup beef broth","1 1/2 Cup carrots in 1\" pieces","2 Sprigs thyme","2 Sprigs rosemary"],"instructions":["Heat large skillet over low to render bacon","Use slotted spoon to put bacon in crockpot","Save the bacon fat","Toss beef in flour, onion powder, 3/4 tsp salt + pepper","Working in batches brown each side of meat","Transfer to slow cooker","Add 1T fat to skillet w/1/4 tsp salt & mushrooms - cook 4-5m","Add shallots & garlic - cook 2-3m","Add tomato paste & stir","Transfer to crockpot","Add wine & broth stir until combined","Lay herbs on top then carrots","Cook on low 8hr remove herbs before serving"],"notes":[],"id":"beef-recipes--crockpot-beef-bourguignon","category":"Beef Recipes","categorySlug":"beef-recipes"},{"title":"Best Sketti Recipe","slug":"best-sketti-recipe","ingredients":["1 Lb ground beef","1 Med onion, chopped","15 Oz tomato sauce","6 Oz tomato paste","1 T worcestershire","1 T brown sugar","1 Cup water","1 Tsp minced garlic","1/2 Tsp italian seasoning","1 Tsp dried parsley","1/4 Cup fresh basil","Noodles S+P & red pepper flakes to taste"],"instructions":["Season meat w/S+P","Brown meat & cook onions","Drain grease","Add sauce, paste, italian seasoning, parsley, garlic, red pepper flakes, worcestershire, & sugar","Stir well to combine, bring to a boil","Add water & simmer 5-10m","Stir in basil & serve over noodles"],"notes":[],"id":"beef-recipes--best-sketti-recipe","category":"Beef Recipes","categorySlug":"beef-recipes"},{"title":"Beef Stroganoff (Smokey)","slug":"beef-stroganoff-smokey","ingredients":["1 Lb top sirloin cut into thin strips","2 T olive oil","1/2 Med onion finely chopped","1/2 Lb mushrooms thick sliced","1 Clove garlic minced","1 T flour","1 Cup beef broth","3/4 Cup heavy cream","1/2 Cup sour cream","1 T worcestershire","1/2 Tsp dijon","1/2 Tsp salt","1/4 Tsp pepper","12 Oz egg noodles","1/4 Cup fresh chopped parsley (garnish)"],"instructions":["In a heavy bottom pan add oil med\u00b0","Once oil is hot add meat in a single layer cook 1m per side (work in batches)","Remove & keep warm","Add 2T butter, onions, & shrooms","Saute (~8m), add garlic & saute 1m","Add flour stirring constantly 1m","Pour in broth & scrape bottom (deglaze)","Add cream & simmer 2m","In small bowl add 2T sauce to sour cream to temper then add to pan continue stirring","Add worcestershire, dijon, & S+P","Simmer until creamy"],"notes":[],"id":"beef-recipes--beef-stroganoff-smokey","category":"Beef Recipes","categorySlug":"beef-recipes"},{"title":"Sloppy Joe Recipe","slug":"sloppy-joe-recipe","ingredients":["15 Oz can tomato sauce","1/4 Cup ketchup","1 T worcestershire","1 1/2 Tsp mustard","3 T brown sugar","1 T EVOO","1 Lb lean ground beef","1/2 Tsp salt","1/4 Tsp pepper","1 Sm fine chopped onion","3 Clv minced garlic","Hamburger buns"],"instructions":["Mix sauce ingredients & set aside","Brown beef w/oil over med/hi\u00b0","Drain fat, add s+p & onions 5m","Season w/S+P & Stir in onion cook 5m","Add garlic stir constantly 30s","Add sauce & bring to light boil","Simmer ~15m"],"notes":[],"id":"beef-recipes--sloppy-joe-recipe","category":"Beef Recipes","categorySlug":"beef-recipes"},{"title":"Homemade Sloppy Joe's","slug":"homemade-sloppy-joe-s","ingredients":["15Oz can tomato sauce","1/4 Cup ketchup","1 T worcestershire","1 1/2 Tsp mustard","3 T brown sugar*","1 T EVOO","1 Lb lean ground beef","1/2 Tsp fine grain salt*","1/4 Tsp pepper","1 Sm chopped onion","3 Clv minced garlic","Hamburger buns"],"instructions":["Whisk together all sauce ingredients & set aside","Put large skillet over M/H\u00b0","Add oil & meat, brown it & break it up","Remove any extra fat from pan/blot w/paper towel","Season w/S+P & Stir in onion cook 5m","Add garlic stir constantly 30s","Add sauce to pan & bring to a light boil","Reduce heat L\u00b0 & simmer uncovered 10-15m until its to preferred thickness, serve on buns","*Add more or less to your liking"],"notes":[],"id":"beef-recipes--homemade-sloppy-joe-s","category":"Beef Recipes","categorySlug":"beef-recipes"},{"title":"Nachos w/Ground Beef","slug":"nachos-w-ground-beef","ingredients":["5 T paprika","1 1/4 T garlic powder","1 1/4 T ground cumin","1 1/4 T onion powder","1 T chili powder","1 T oregano","1 1/2 Tsp salt","2 T veggie oil","1 Lb ground beef","1 Cup diced onions","1 (15Oz) can mexican style corn","1 (11Oz) can refried beans","1 Cup shredded cheese","Tortilla chips","1/2 Cup sour cream","1/4 Cup black olives, sliced","1/4 Cup sliced jalape\u00f1os (optional)","1/4 Cup green onions (optional)"],"instructions":["Stir beef & seasoning in bowl, set aside","Heat oil M/H\u00b0 in large skillet, brown beef ~7m","Stir in onion & cook until juices mostly evaporated","Stir in corn & beef seasoning","Heat refried beans","Assembly: lay half/2c chips in single layer on plate","Drop spoonfuls of beans across chips","Then do same w/meat/corn mix","Followed by cheese, & repeat","Microwave in 30s increments until cheese melts","Add toppings & serve","Or broil in a baking dish"],"notes":[],"id":"beef-recipes--nachos-w-ground-beef","category":"Beef Recipes","categorySlug":"beef-recipes"},{"title":"Cowboy Casserole","slug":"cowboy-casserole","ingredients":["1 1/3 Lb lean ground beef","1 (15.5Oz) can canned corn","1 (15.5Oz) can canned pinto beans","1 (10.5Oz) can condensed rotel","1 Cup yellow onion diced","1 Cup diced red bell pepper","1 Clv minced garlic","1Oz or 2T taco seasoning","1 Cup cornmeal","1 Cup flour","1/4 Cup sugar","1 T baking powder","1 Tsp salt","1 Cup milk","2 Large eggs","5 T melted butter","1 Cup shredded cheddar cheese","Cilantro, salsa, sour cream, jalape\u00f1os (optional toppings)"],"instructions":["Preheat 375\u00b0 & spray baking dish w/Pam","Heat large skillet/pan M\u00b0","Cook onions, peppers, & ground beef ~16-8m","Make sure to drain well","Add garlic stir constantly 1m","Remove from heat","Stir in the rotel, beans, & seasoning","Spread mixture evenly into baking dish","While meat is cooking & combining, whisk cornmeal, flour, sugar, baking powder in large bowl","In separate bowl whisk milks, eggs, & butter","Make a well in center of flour mix","Pour in wet mix & fold in cheese","Carefully spoon batter over the beef mix","Make sure to spread to edges","Bake 25-30m (check w/toothpick)","Let cool in dish 30m & cut to desired shape","*Before mixing the egg, milk, & butter, in a small sauce pan on low heat melt the butter & warm the milk, not","Too hot. You don't want it to cook the egg when you whisk them together"],"notes":[],"id":"beef-recipes--cowboy-casserole","category":"Beef Recipes","categorySlug":"beef-recipes"},{"title":"Slow Cooker Pot Roast","slug":"slow-cooker-pot-roast","ingredients":["3-4 Lb chuck roast","1 Tsp S+P","1 L onion large cut dices","5 Clv garlic smoked or minced","5 Peeled carrots","1 Cup dry red wine","3 Cup beef broth","1/3 Cup flour","1 Tsp dried rosemary","1/2 Tsp dried thyme","1.5 Lb 1\" peeled potatoes","2 T olive oil"],"instructions":["Pat beef dry w/paper towels","Cut beef into smaller pieces (just enough to fit in pot)","Sprinkle generously w/S+P","Heat oil in large pan/skillet","Aggressively brown beef (best flavor)","Transfer to slow cooker","Add onion & garlic to pan cook 2m until onion is browned","Add wine to pan & reduce liquid by 1/2","Transfer onions, wine, & garlic to S.C.","Whisk flour w/1c broth + to s.c.","Add remaining broth, veggies, & herbs","Cover & cook on low 6 1/2 hours","*Can use baby carrots"],"notes":[],"id":"beef-recipes--slow-cooker-pot-roast","category":"Beef Recipes","categorySlug":"beef-recipes"},{"title":"Ground Beef Stroganoff","slug":"ground-beef-stroganoff","ingredients":["1 T olive oil","1 Lb ground beef","1/2 Med diced onions","1 Lb sliced mushrooms","2 Clv minced garlic","2 T flour","1 Cup beef broth","1 Cup heavy cream","1/3 Cup sour cream","1 T worcestershire","1/2 Tsp S+P","Egg noodles"],"instructions":["Preheat a heavy deep pan MH\u00b0 w/oil","Brown beef & soften onions & garlic","Add mushrooms & saute ~5m","If they release a lot of juice let it evaporate","Stir in flour until no lumps","Add broth, cream, worcest. & S+P","Bring to a simmer, lower heat & simmer 5m","Remove from heat stir in sour cream","Serve over egg noodles"],"notes":[],"id":"beef-recipes--ground-beef-stroganoff","category":"Beef Recipes","categorySlug":"beef-recipes"},{"title":"Shepherd's Pie","slug":"shepherd-s-pie","ingredients":["2 T olive oil","1 Cup diced yellow onion","1 Lb ground beef 90% lean","2 Tsp dried parsley","1 Tsp dried rosemary","1 Tsp dried thyme","1/2 Tsp salt (+ 1/2)","1/2 Tsp pepper","2 T flour","2 T tomato paste","1 Cup beef broth","1 Cup frozen mixed peas & carrots","1/2 Cup frozen corn","2 L russet potatoes 1\" cubes","1/4 Cup unsalted butter","1/3 Cup half & half","1/2 Tsp garlic powder","1/4 Tsp salt","1/4 Tsp pepper","1/4 Cup parmesan cheese"],"instructions":["Add oil to large skillet/pan M/H\u00b0 for 2m","Cook onions ~5m then add beef","Add parsley, rosemary, thyme, & 1/2 tsp salt","Stir well & cook 6-8m until browned","Add worcestershire & garlic cook 1m","Add flour & tomato paste stir until no clumps","Add broth & frozen veggies, bring to a boil","Reduce heat & simmer for ~5","Set aside, preheat oven 400\u00b0","Put potatoes in large pot & cover w/water","Bring to a boil, reduce to a simmer","Cook until tender 10-15m then drain","Put potatoes back in pot & set aside 2m","Add butter, 1/2 & 1/2, garlic, s+p then mash until smooth","Add parmesan & mix well","Pour meat into either a 9x9 or 7x11 baking dish","Spread into an even layer","Carefully spoon potatoes over meat & spread into an even layer","Bake 25-30m, cool for 15m","*If baking dish looks very full, place it on a cookie sheet so it doesn't bubble over onto oven"],"notes":[],"id":"beef-recipes--shepherd-s-pie","category":"Beef Recipes","categorySlug":"beef-recipes"},{"title":"Carne Asada Fries","slug":"carne-asada-fries","ingredients":["1 1/2 Lb flank steak (cut against grain)","1/3 C olive oil","1/3 C lime juice","1/2 C chopped cilantro","4 Clv minced garlic","1 Tsp cumin","1/2 T chili powder","To taste S+P","Fries","Guacamole","Pico de gallo","Sour cream","Shredded & cotija cheese"],"instructions":["Make fries as directed, make guac","Combine olive oil, lime juice, cilantro, garlic, cumin, chili powder, & s+p in a bowl then pour into a large","Ziploc","Add steak & massage","Let marinate for 30m","You can grill for ~6-7m per side & rest 5m","OR broil on H\u00b0 on baking sheet in a single layer","Place oven rack close to the heat","Broil 5-7m per side, & allow to rest 5m","Layer fries on plate or bowl then & shredded cheese","Add dollops of sour cream, guacamole, pico de gallo","Sprinkle with cotija","Repeat"],"notes":[],"id":"beef-recipes--carne-asada-fries","category":"Beef Recipes","categorySlug":"beef-recipes"}]},{"name":"Chicken Recipes","slug":"chicken-recipes","recipes":[{"title":"Hawaiian Chicken","slug":"hawaiian-chicken","ingredients":["2-2 1/2 Lb boneless/skinless chicken thighs","1/2 Cup canned pineapple juice","1/3 Cup olive oil","1/4 Cup soy sauce","1/3 Cup pkd lt brown sugar","1/4 Cup mae ploy","1 T asian chili sauce","1 T (of each) ground ginger, onions, garlic powder, paprika, & S+P"],"instructions":["Whisk marinade together","Save a 1/4 cup to baste w/later","Put the chicken & baste/marinade in a ziploc bag & massage","Remove extra air & put in fridge 24hrs","Line baking sheet w/foil then pam","Preheat 365\u00b0","Space chicken out on prepared sheet","Bake 30-35m /broil 2-3m","Baste just before broil"],"notes":[],"id":"chicken-recipes--hawaiian-chicken","category":"Chicken Recipes","categorySlug":"chicken-recipes"},{"title":"Crockpot Teriyaki Chicken","slug":"crockpot-teriyaki-chicken","ingredients":["1 Lb chicken breast B/S","4 Clv minced garlic","1/3 Cup soy sauce","3 T maple syrup","2 T rice wine vinegar","1/2 Tsp minced ginger","1 Tsp sriracha","Sprinkle sesame seeds (garnish)"],"instructions":["Mix sauce ingredients in crockpot","Trim chicken & Add to pot","Toss/coat, cook on high 2hr or low 4hr","Shred chicken then mix in pot","Serve w/rice or veggies, etc."],"notes":[],"id":"chicken-recipes--crockpot-teriyaki-chicken","category":"Chicken Recipes","categorySlug":"chicken-recipes"},{"title":"Crockpot Chicken & Gravy","slug":"crockpot-chicken-gravy","ingredients":["3-4 B/S chicken breast","1 Can (10.5oz) unsalted cream of chicken soup","2 Env (.87oz) chicken gravy mix","1/2 Cup chicken broth","Mashed potatoes/rice/veggies -sides"],"instructions":["Trim chicken & place in pot","Whisk together soup, gravy mix, & broth","Pour over chicken, cook on low 4-6 hrs","Either shred or break into smaller pieces"],"notes":[],"id":"chicken-recipes--crockpot-chicken-gravy","category":"Chicken Recipes","categorySlug":"chicken-recipes"},{"title":"Sheet Pan Chicken Fajitas","slug":"sheet-pan-chicken-fajitas","ingredients":["1 1/2-2 Lb Chicken thighs trim/slice","1 Med onion, sliced","3-4 Bell peppers, sliced","3-4 T olive oil","2 Tsp salt","1/2 Tsp pepper","1 Tsp smoked paprika","1 1/2 Tsp chili powder","1 1/2 Tsp cumin","1 Tsp oregano","1 Tsp garlic powder","1 Lime, juiced","Sour cream, shredded cheese, guacamole, & cilantro (chopped)"],"instructions":["Preheat 450\u00b0 foil a sheet pan","Pat chicken & veggies in x large bowl","Add oil & seasonings, toss to coat","Spread evenly on pan","Bake 30m + ~3m","Squeeze lime over pan /sprinkle w/cilantro","Serve w/warm fajita tortillas"],"notes":[],"id":"chicken-recipes--sheet-pan-chicken-fajitas","category":"Chicken Recipes","categorySlug":"chicken-recipes"},{"title":"Brown Sugar BBQ Pulled Chicken Sammies","slug":"brown-sugar-bbq-pulled-chicken-sammies","ingredients":["2 Lb B/S chicken breasts","1/2 Cup bbq sauce","1/2 Cup packed light brown sugar","1/4 Cup bourbon","1/4 Cup italian dressing","2 Tsp garlic powder","1 Tsp paprika","Pinch S+P","6-8 Potato buns","Coleslaw","Shredded Chicken (Add-on):","1-4 B/S chicken breasts","Taste S+P"],"instructions":["In slow cooker combine chicken mix","Toss each piece of chicken to coat","Cook on H\u00b04hr or L\u00b06hrs","Shred chicken w/forks serve on buns w/slaw & extra bbq sauce","Shredded Chicken:","Place breasts in a large pot then season lightly w/s+p","Cover chicken w/1\" of water & bring to a boil","Reduce heat & simmer 10-16m","Once cooked through & no longer pink inside let chicken rest","Shred w/forks or hands"],"notes":[],"id":"chicken-recipes--brown-sugar-bbq-pulled-chicken-sammies","category":"Chicken Recipes","categorySlug":"chicken-recipes"},{"title":"Chicken Pot Pie Casserole","slug":"chicken-pot-pie-casserole","ingredients":["4 T butter","3 Med diced carrots (1 1/2c)","1 L diced yellow onion (1 1/2c)","1 Tsp chopped thyme (fresh)","1 Tsp salt (+ 1/2)","1/2 Tsp pepper","4 T Flour","2 Cup milk","1 Cup low sodium chicken broth","1 T dijon","1/2 Tsp garlic powder","2 Cup cooked shredded chicken","1 Cup frozen peas","1 (10.3Oz) tube of biscuit dough"],"instructions":["Preheat oven 375\u00b0 put rack in center position","Melt butter in large skillet M/H\u00b0","Add carrots, onions, thyme, & 1/2 tsp salt","Cook 5-7m stirring often until soft","Add Flour, stir to coat veggies cook ~2m","Add milk & broth, stir in mustard, garlic, S+P","Once combined raise heat to H\u00b0","Bring to a boil, reduce heat to simmer","Simmer until thickened, stirring frequently","Add chicken & peas, stir to combine","Transfer to greased baking dish","Top with biscuits","Bake 20-25m until biscuits are golden"],"notes":[],"id":"chicken-recipes--chicken-pot-pie-casserole","category":"Chicken Recipes","categorySlug":"chicken-recipes"},{"title":"Crockpot BBQ Chicken Thighs","slug":"crockpot-bbq-chicken-thighs","ingredients":["3 Lb B/S thighs trimmed","2 1/2 Cup bbq sauce","2 T brown sugar","2 T apple cider vinegar (acv)","1 Tsp liquid smoke","2 T garlic powder"],"instructions":["Mix sauce in crockpot","Add chicken & coat each piece","Cook on high 3 1/2 hr","Line baking sheet w/foil","Broil each side 3m using pastry brush to coat w/sauce inbetween"],"notes":[],"id":"chicken-recipes--crockpot-bbq-chicken-thighs","category":"Chicken Recipes","categorySlug":"chicken-recipes"},{"title":"Orange Chicken","slug":"orange-chicken","ingredients":["1 Cup orange juice","1/2 Cup sugar","2 T rice vinegar","2 T soy sauce","1/4 Tsp minced garlic ginger","1/4 Tsp minced garlic","1/2 Tsp red pepper flakes","1 Tsp orange zest","1 T cornstarch","3-4 B/S chicken breast","3 Whisked eggs","1/3 Cup cornstarch","1/3 Cup Flour","2-4 T veggie oil","S+P to taste","Green onions & zest (garnish)"],"instructions":["For sauce: add all ingredients but the cornstarch & zest to saucepan med\u00b0","Heat & mix cornstarch + 2T water","Whisk into sauce cook 5m","Cook until thickened, stirring occasionally","Chicken: mix flour, cornstarch, & salt in shallow dish","Same w/eggs","Trim & cut chicken into pieces","Dip pieces in egg then flour","Heat 2-3\" oil in heavy bottom pot M/H\u00b0","In batches cook ~3m until golden","Set on paper toweled plate","Toss in sauce, serve w/rice & garnish"],"notes":[],"id":"chicken-recipes--orange-chicken","category":"Chicken Recipes","categorySlug":"chicken-recipes"},{"title":"Creamy Lemon Herb Chicken","slug":"creamy-lemon-herb-chicken","ingredients":["1 1/2 Lbs B/S chicken breast","4 T unsalted butter","1 1/2 Cup low sodium chicken stock","1 Cup fine chopped shallot","4 Clv fine chopped garlic","3 Sprigs thyme","1 Sprig rosemary","2 T water","2 T cornstarch (slurry)","1/2 Cup heavy cream","2 T finely grated lemon zest","2 T lemon juice","Pinch S+P"],"instructions":["Season chicken w/s+p","In skillet on M/H\u00b0 melt butter","Arrange chicken in single layer browning each side ~2-3m, transfer to crockpot","Pour stock into pan scrape any bits, pour over chicken","Add shallots, garlic, thyme, & rosemary to slow cooker. Cook on H\u00b04hrs or L\u00b06hrs","Remove any herb stems before serving","In the last 20m add slurry, cream, lemon zest/juice, gently stir & continue cooking","Serve with steamed veggies, mashed potatoes, rice"],"notes":[],"id":"chicken-recipes--creamy-lemon-herb-chicken","category":"Chicken Recipes","categorySlug":"chicken-recipes"},{"title":"Chicken Fried Rice","slug":"chicken-fried-rice","ingredients":["3 C cooked long grain rice","3/4 Lb B/S diced chicken breast","1 T toasted sesame oil","1 T canola oil","1 1/3 C frozen peas & carrots","3 Chopped green onions","2 Clv minced garlic","2 Eggs","3-4 T soy sauce","Taste S+P"],"instructions":["On M/H\u00b0 in large wok heat 1 1/2t of both sesame & canola oil","Add chicken once hot & season lightly w/s+p","Saute until cooked through ~6-8m","Transfer to a plate & keep warm","Add remaining oil to wok then add peas, carrots, & green onions & saute ~2m","Add garlic & stir 1m, then push veggies to one side","Add eggs, scramble & cook","Add rice & chicken, pour soy sauce & any other seasonings that sound good","Warm through & serve","*Can also add diced white or yellow onion","*Minced ginger is also a good addition"],"notes":[],"id":"chicken-recipes--chicken-fried-rice","category":"Chicken Recipes","categorySlug":"chicken-recipes"},{"title":"Crockpot Chicken Carbonara","slug":"crockpot-chicken-carbonara","ingredients":["1 1/2 Lb B/S chicken breast","1 Diced leek","1 1/2 C cooked & chopped bacon or pancetta","1 Cup heavy cream","1 Cup cream cheese","1/2 Cup grated parmesan","1 Tsp salt","1/2 Tsp pepper & garlic powder","1 Cup frozen petite peas","12Oz sketti noodles","Extra parmesan for serving"],"instructions":["Add chicken to slow cooker w/leeks, 1/2 of the bacon, cream cheese, heavy cream, parmesan, s+p, &","Garlic","Cook on L 6hr"],"notes":[],"id":"chicken-recipes--crockpot-chicken-carbonara","category":"Chicken Recipes","categorySlug":"chicken-recipes"},{"title":"Regular Chicken Carbonara","slug":"regular-chicken-carbonara","ingredients":["2 (~1 1/2 Lb) B/S chicken cut into strips","12-14Oz linguine or spaghetti","4-6 Strips thick cut bacon 1/2\" pieces","2 Clv finely grated garlic","1-2 T fresh chopped basil","4 L eggs (2 yolks, 2 whole)","3/4 C grated parmesan","1/3 C heavy cream (optional)","Taste S+P & olive oil"],"instructions":["Bring a large pot of salted water to a boil & cook linguine al dente reserve 1/2c of pasta water before","Straining","Combine eggs, cheese, pinch of salt & pepper, & cream in bowl & whisk thoroughly","Cook bacon & reserve 1-2T of grease & discard the rest","Put chicken in pan w/grease, season w/S+P cook 5-9m","In the last 2m add garlic & dash of olive oil & cook until fragrant","Remove pan from heat to cool down (If pans too hot it will cook the eggs)","Add bacon to pan & the warm pasta","Add egg/cheese mix w/1/4c pasta water","Toss altogether until mixed & creamy","Top w/basil & more cheese"],"notes":[],"id":"chicken-recipes--regular-chicken-carbonara","category":"Chicken Recipes","categorySlug":"chicken-recipes"}]},{"name":"Seafood Recipes","slug":"seafood-recipes","recipes":[{"title":"Teriyaki Salmon + Garlic Mash","slug":"teriyaki-salmon-garlic-mash","ingredients":["2 1/2 Lb salmon filets skinless","3 T teriyaki sauce","3 T hoisin sauce","3 T soy sauce","1 T white vinegar","1 T sesame oil","1/3C packed light brown sugar","2-3Clv minced garlic","2 Tsp ginger","Sesame seeds + green onions to garnish"],"instructions":["Grease (pam) + foil baking sheet & preheat oven 400\u00b0","Combine sauce ingredients until sugar is dissolved","Put salmon in large bowl w/sauce & cover w/plastic wrap, marinate ~20m","Place salmon on prepped baking sheet","Bake 12-16m","Transfer remaining marinade to a saucepan, bring to a boil, simmer stir occasionally 2-4m","Once salmon is done brush w/marinade & sprinkle w/garnishes","Serve w/veggies, rice, or mashed potatoes"],"notes":[],"id":"seafood-recipes--teriyaki-salmon-garlic-mash","category":"Seafood Recipes","categorySlug":"seafood-recipes"},{"title":"Honey Garlic Glazed Salmon","slug":"honey-garlic-glazed-salmon","ingredients":["4-(6Oz) salmon filets","1/2 T ea salt, pepper, & paprika","1/4 T blackening seasoning (optional)","3 T butter","2 T olive oil","6 Clv minced garlic","1/2 C honey","2 T water","3 T soy sauce","1 T sriracha","2 T lemon juice"],"instructions":["Pat salmon dry then season","Make sure on rack is centered","Add butter & oil to a large skillet M/H\u00b0","Once butter is melted add garlic & the rest of sauce ingredients to the pan","Stir until warmed through ~45-60s","Add salmon & cook 3m basting w/sauce","Put salmon in a nonstick baking dish & pour sauce over top","Broil for 3m, remove, baste & broil another 3m until carmelized"],"notes":[],"id":"seafood-recipes--honey-garlic-glazed-salmon","category":"Seafood Recipes","categorySlug":"seafood-recipes"},{"title":"Tuna Casserole","slug":"tuna-casserole","ingredients":["12Oz wide egg noodles","1 (12Oz) can solid white tuna (drained)","1 (10.5Oz)can cream of mushroom soup","1 Cup sour cream","1 1/2 Cup heavy cream","1 Cup frozen sweet peas","1/2 Cup fine chopped onions","2C (divided) shredded cheddar","2 T fresh chopped parsley","2 1/4C crushed potato chips","Salt & pepper to taste","Extra parsley (garnish)"],"instructions":["Preheat 375\u00b0 Cook noodles 2 less minutes than called for","Mix tuna, soup, heavy/sour cream, peas, 1c cheese, 2T parsley, & s+p in large bowl","Fold in cooked noodles & transfer to greased baking dish","Top w/1c cheese then chips","Bake until bubbly ~30m","Garnish w/parsley"],"notes":[],"id":"seafood-recipes--tuna-casserole","category":"Seafood Recipes","categorySlug":"seafood-recipes"}]},{"name":"Other Dinners","slug":"other-dinners","recipes":[{"title":"Penne alla Vodka","slug":"penne-alla-vodka","ingredients":["16 Oz penne pasta (preferably gf)","2 T olive oil","4 T butter","1 Sm onion chopped","2 Clv minced garlic","1/2 C vodka","1 1/2 C heavy whipping cream","1 1/2 C (12 Oz) tomato paste","1 C fresh grated parmesan","1 C fresh basil","Salt & pepper to taste + red pepper flakes"],"instructions":["- Boil pasta","- Add butter & oil to skillet med\u00b0","- Saute onions ~5m stir in garlic 1m","- Add vodka & let bubble for 30s","- Stir in tomato paste & deglaze pan","- Stir in cream slowly over med/low\u00b0","- Let sauce heat through","- Season w/S+P & red pepper flakes","- Add pasta, water if too thick","- Stir in basil garnish w/parm","- Add chicken (if using)","Chicken:","How to Brine Chicken:","- Fill large bowl w/2c warm water","- Mix in 1/4c salt until dissolved","- Add some ice cubes until cool","- Trim fat from chicken then add to bowl","- Place in fridge 15-30m","- Rinse w/cold water & pat dry","- (Preheat oven at this point)","Baked Chicken:","Ingredients:","- 2 breasts boneless/skinless","- 1T butter, melted","- 1T kosher salt","- 1/4t (ea) pepper, paprika, & garlic powder","Instructions:","- Preheat 450\u00b0 brush chicken w/melted butter","- Pat seasoning on both sides","- Bake ~18m on foiled + pammed sheet","- Tent sheet w/foil & let rest 5-10m"],"notes":[],"id":"other-dinners--penne-alla-vodka","category":"Other Dinners","categorySlug":"other-dinners"},{"title":"Cheese Enchilada","slug":"cheese-enchilada","ingredients":["12-14 White corn tortillas","5-6 Cup shredded cheese","20 Oz red enchilada sauce","1/4 Cup cotija","1 Diced roma tomato","1/3 Cup sour cream (garnish)"],"instructions":["Preheat oven @ 350\u00b0","Warm tortillas until pliable & cover to keep warm","Pour 1/4c of sauce in 9x13 baking dish","Fill each tortillas w/handful of cheese","Roll tight & place seam side down","Pour remaining sauce over top & generously top w/shredded cheese","Bake 20-25m top w/cotija & sour cream"],"notes":[],"id":"other-dinners--cheese-enchilada","category":"Other Dinners","categorySlug":"other-dinners"},{"title":"Ham/Turkey & Swiss Sliders","slug":"ham-turkey-swiss-sliders","ingredients":["1/4 Cup melted butter","1 1/2 T dijon","1 1/2 T sesame or poppy seeds","1 T dried onions","1 1/2 Tsp worcestershire","24 Mini/12 regular hawaiian rolls","1 Lb ham/turkey slices","1 Lb swiss slices"],"instructions":["Preheat 375\u00b0 & grease 9x13 baking dish(es)","Mix sauce ingredients & set aside","Cut rolls in half & put the bottom half in dish","Layer w/desired meat, then cheese, top w/remaining meat","Place top buns in dish & pour \"sauce\" evenly over sandwiches","Bake ~20m carefully cut sandwiches to break them apart"],"notes":[],"id":"other-dinners--ham-turkey-swiss-sliders","category":"Other Dinners","categorySlug":"other-dinners"},{"title":"Best Poutine w/Onion Gravy","slug":"best-poutine-w-onion-gravy","ingredients":["1 Bag french fries","1 1/2 Cup cheese curds","4 T butter melted","1/2 Tsp pepper","1/4 Cup Flour","1 Cup chicken broth","1 Cup beef broth"],"instructions":["Melt butter in sauce pan M/L\u00b0","Add pepper & whisk","Whisking constantly slowly add flour","Put both broths in a measuring cup & after 2m of whisking the butter/flour mixture begin to slowly pour","In your mixed broths","Reduce heat to low & simmer until preferred thickness","After fries have finished baking toss w/cheese curds carefully","Pour gravy over top (~1/2c) then put back in the oven to broil 1-2m","Add more gravy once plated if desired"],"notes":[],"id":"other-dinners--best-poutine-w-onion-gravy","category":"Other Dinners","categorySlug":"other-dinners"},{"title":"Roasted Squash & Zucchini","slug":"roasted-squash-zucchini","ingredients":["2 M yellow squash","2 S/M zucchini","1 T olive oil","1/4 Ea oregano, basil, red pepper flakes","1/2 T ea salt & garlic powder","1/8 T pepper","Taste grated parmesan"],"instructions":["Preheat oven @ 425\u00b0 & line large baking sheet w/parchment","Cut veggies into 1\" chunks or rounds","Arrange them on baking sheet in even layer","Drizzle w/oil & sprinkle w/seasoning, toss","Place in large bowl","Before baking sprinkle w/cheese","Cook 15-18m"],"notes":[],"id":"other-dinners--roasted-squash-zucchini","category":"Other Dinners","categorySlug":"other-dinners"},{"title":"Biscuits & Gravy","slug":"biscuits-gravy","ingredients":["8 Biscuits","1 Lb pork/breakfast sausage","2T+ flour","2 1/2 C half & half or milk or cream","1 T butter","1/8 T thyme","1/8 T rosemary","1/8 T red pepper flakes","Taste S+P"],"instructions":["Brown sausage in large saucepan","Blot grease w/paper towel","Add flour, butter, cream M/L\u00b0 stir often until thickened","Add seasoning, simmer 1-2m","Serve over biscuits"],"notes":[],"id":"other-dinners--biscuits-gravy","category":"Other Dinners","categorySlug":"other-dinners"},{"title":"Funeral Potatoes","slug":"funeral-potatoes","ingredients":["3/4 C finely chopped onions","3 T butter","1 T flour","1/2 C milk","1 C chicken stock","2 Lb frozen (thawed) hash browns","1 C sour cream","1 C shreddar & monterey jack","2 C crushed cornflakes","4 T melted butter","1 T finely chopped chives","Taste S+P"],"instructions":["Preheat oven 350\u00b0, melt 3T butter in large skillet/pan M\u00b0 & sautee onions until translucent","Sprinkle flour & cook 1m then whisk in milk & chicken stock","Bring to a boil & simmer until thickened","Season w/s+p, remove from heat, stir in both cheeses & sour cream","In a large bowl combine hash browns & sauce from pan then transfer to a greased casserole dish","In another bowl combine 4T melted butter & cornflakes then top the casserole with it","Gently cover dish w/tin foil & bake 45m or until bubbly","Allow to cool 5m","Top w/chives & serve"],"notes":[],"id":"other-dinners--funeral-potatoes","category":"Other Dinners","categorySlug":"other-dinners"},{"title":"Yellow Curry","slug":"yellow-curry","ingredients":["1 T veggie oil","1/2 L chopped onion","1 Lb B/S chicken in small pieces (optional)","2 M 1/2\" cubed gold potatoes","1 L thinly sliced carrot"],"instructions":[],"notes":[],"id":"other-dinners--yellow-curry","category":"Other Dinners","categorySlug":"other-dinners"}]},{"name":"Side Dishes","slug":"side-dishes","recipes":[{"title":"Hawaiian Macaroni Salad","slug":"hawaiian-macaroni-salad","ingredients":["1 Lb macaroni (cooked)","2 1/2C (20oz) best foods or hellmann's mayo","1/4 Cup milk","1/4 Cup shredded onions","1/4 Cup shredded carrots","2 T apple cider vinegar (acv)","2 T sugar","Salt & pepper to taste"],"instructions":["Rinse cooked macaroni under cold water until cooled","Make sure to drain the water","Once rinsed & drain transfer to a large bowl, sprinkle ACV, carrots, & onions","Toss (mix) & refridgerate 15-20m","Whisk together the mayo, milk, & sugar","Once combined, gently mix into macaroni","Add S+P to your liking & refrigerate ~4hrs, stir before serving","Can add 1T milk if needed /dry"],"notes":[],"id":"side-dishes--hawaiian-macaroni-salad","category":"Side Dishes","categorySlug":"side-dishes"},{"title":"Cilantro Lime Rice","slug":"cilantro-lime-rice","ingredients":["2 T EVOO","1 1/2 Cup long grain white rice","1 Clv minced garlic","2 1/4 Cup water","1 Tsp salt","1 Cup lightly packed chopped cilantro","3 T lime juice","1 (Limes worth) lime zest, zest (finely grated)"],"instructions":["Heat oil in saucepan M\u00b0","Add rice & stir to coat in oil, cook until lightly golden","Add garlic & stir 1m","Add water, salt, & zest & bring to a boil","Lower heat, cover, let simmer ~15m","Remove from heat, leave lid on ~10m","Fluff, stir in lime juice & cilantro"],"notes":[],"id":"side-dishes--cilantro-lime-rice","category":"Side Dishes","categorySlug":"side-dishes"},{"title":"Spanish Rice","slug":"spanish-rice","ingredients":["2 T veggie oil","2 Cup long grain white rice","4 Cup chicken broth (microwaved 90s)","1 (8Oz) can tomato sauce","1 Tsp minced garlic","1 Tsp salt","1 Tsp cumin","Dash ea pepper & garlic powder"],"instructions":["Heat oil in skillet/fry pan over M\u00b0","Add rice, stir constantly until golden 5m","Add warmed broth, tomato sauce, & seasonings, stir to combine","Turn heat to low & cover","Let simmer 30-40m, stirring occasionally","Its done when the liquid is gone"],"notes":[],"id":"side-dishes--spanish-rice","category":"Side Dishes","categorySlug":"side-dishes"},{"title":"Creamed Spinach","slug":"creamed-spinach","ingredients":["3 T unsalted butter","2(6-8Oz) diced shallots","2 Clv grated garlic","1 T Flour","1 Cup heavy cream","1/2 Cup grated parmesan","20 Oz fresh spinach","1 Tsp lemon juice","Taste S+P"],"instructions":["Melt butter in large skillet/pan M\u00b0","Add shallots & S+P cook 4m or until softened","Stir in the garlic followed by flour stir 1m","Add the cream & reduce heat L\u00b0 simmer 5-10m","Allow cream to thicken until it coats back of spoon then stir in the cheese until melted","Add the spinach stirring frequently until just wilted","Let it simmer 3m to thicken up then stir in lemon juice"],"notes":[],"id":"side-dishes--creamed-spinach","category":"Side Dishes","categorySlug":"side-dishes"},{"title":"Million Dollar Deviled Eggs","slug":"million-dollar-deviled-eggs","ingredients":["12 L eggs","1/4 Cup mayo","1 T room\u00b0 butter","2T(ea) yellow, dijon, sweet gherkin pickle juice","1 Tsp sugar","1/8+ Salt + pepper","Paprika & bacon bits (topping)"],"instructions":["Place eggs in large saucepan & cover w/water","Boil water on H\u00b0, boil 1m, cover w/lid & remove from heat, let sit ~14m","Drain & transfer to ice bath, peel & set aside","Slice lengthwise, remve yolks to large bowl","Add mix ingredients to bowl & mash w/fork","Either spoon or pipe filling into egg whites","Top w/bacon & paprika"],"notes":[],"id":"side-dishes--million-dollar-deviled-eggs","category":"Side Dishes","categorySlug":"side-dishes"},{"title":"Baked Mac & Cheese","slug":"baked-mac-cheese","ingredients":["1/2 Cup unsalted melted butter","1 Lb macaroni","4 Cup shredded sharp cheddar","2 Cup shredded colby jack-cheddar blend","3 L eggs","2 Cup milk","Taste S+P"],"instructions":["Preheat 350\u00b0 grease large, deep baking dish w/butter","Cook macaroni until just al dente, drain & rinse","Toss pasta w/butter, S+P, & stir in 2c cheddar","Add 1/2 pasta to baking dish, sprinkle w/colby + then top w/remaining pasta","Beat eggs & milk then pour over pasta","Cover baking dish w/tin foil. Bake 25-35m","Top w/remaining cheese & broil 3m","Mashed Potatoes"],"notes":[],"id":"side-dishes--baked-mac-cheese","category":"Side Dishes","categorySlug":"side-dishes"},{"title":"Garlic Mashed Potatoes","slug":"garlic-mashed-potatoes","ingredients":["2 Lbs russet or yukons","2 Clv garlic","1/4C melted butter","1/2C milk or cream","1T-2T chopped chives","Taste S+P"],"instructions":["Peel & quarter taters, place in large pot of cold salt water","Add garlic, bring to a boil, cook uncovered 15m or until fork-tender. Drain well","Heat milk in saucepan until warm","Add butter & start mashin","Slowly incorporate warm milk","Once at desired consistency season w/S+P & chives, stir well","Candied Pecans"],"notes":["Cook time: 35 m"],"id":"side-dishes--garlic-mashed-potatoes","category":"Side Dishes","categorySlug":"side-dishes"},{"title":"Candied Pecans","slug":"candied-pecans","ingredients":["1/4 Cup sugar","1/4 Cup lt brown sugar","1/2 T cinnamon","1/2 Tsp salt","2C unsalted pecan halves","1 L egg white","1/4 Tsp vanilla","1/2 Tsp water","29Oz canned yams","1/4C butter","1/4C brown sugar","1/4C cinnamon","1/8+ Nutmeg & cloves & salt","1 1/2C mini marshmallows"],"instructions":["Preheat oven 300\u00b0 line large baking sheet w/parchment","Beat egg white, vanilla, & water till stiff peaks form","Mix together sugars, cinnamon, & salt","Gently toss pecans in egg mix then sugar mix","Spread pecans into even layer on baking sheet","Bake 40-45m mixing the pecans every 15m","Allow to cool completely","Candied Yams","8X8 Pan - Cook time: 25m","Preheat oven 375\u00b0 & drain yams","Put in 8x8 baking dish","Slice butter into 8-1/2T pieces & layer over sweet potatoes","Whisk dry ingredients together & sprinkle on yams","Bake 18m, top w/marshmallows, & bake 10m","Buttery Herb Stuffing"],"notes":["Cook time: 50 m"],"id":"side-dishes--candied-pecans","category":"Side Dishes","categorySlug":"side-dishes"},{"title":"Stuffing","slug":"stuffing","ingredients":["12-14C stale bread cubes","1 Cup unsalted butter","3 Cup diced sweet onions","6 Clv minced garlic","3T ea. chopped: sage, parsley, & rosemary (herbs)","2 1/5C chicken or veggie stock","2 L eggs","Taste S+P & extra herbs for sprinkling"],"instructions":["Preheat oven @ 350\u00b0 & brush a 9x13 baking dish (or a foil dish) w/butter","Heat butter in a large skillet over M\u00b0","Stir in onion & garlic w/a big pinch of S+P, once butter is melted ~8-10m","Stir in herbs & cook 1m","Mix in 1c of stock, then pour over the bread cubes in a large mixing bowl toss well to coat","Whisk together remaining 1 1/2c stock w/eggs & pour over bread mix & fold together","Bake 45-50m","*Cut 1 1/2 lb into cubes & place in large baking dish","Tent w/foil & let sit overnight","Crack Weenies"],"notes":["Cook time: 1 hour"],"id":"side-dishes--stuffing","category":"Side Dishes","categorySlug":"side-dishes"},{"title":"Bacon Wrapped Lil Smokies","slug":"bacon-wrapped-lil-smokies","ingredients":["1 Lb bacon","1 Lb lil smokies","1 Cup brown sugar","1 1/4 Tsp cinnamon"],"instructions":["Preheat oven 350\u00b0","Cut each piece of bacon into 1/3s & wrap each weenie, secure w/toothpick or put multiple on long","Skewers","Generously sprinkle w/the sugar cinnamon","Bake until bacon is crispy & sugar has turned into a glaze 20-25m turning halfway through"],"notes":["Cook time: 30 m"],"id":"side-dishes--bacon-wrapped-lil-smokies","category":"Side Dishes","categorySlug":"side-dishes"}]},{"name":"Sauces & Seasonings","slug":"sauces-seasonings","recipes":[{"title":"Southern BBQ Sauce","slug":"southern-bbq-sauce","ingredients":["1 Cup ketchup","1/2 Cup apple cider vinegar (acv)","3/4 Cup sugar","1/4 Cup honey","1 T worcestershire","1 T mustard","1 T smoked paprika","1 T garlic powder","1/2 Tsp salt","1/8+ Cayenne pepper","1/8 Tsp red pepper flakes (RPF)"],"instructions":["Add all ingredients to a saucepan over M\u00b0","Stir until the sugar dissolves","Bring to a gentle boil & simmer","Reduce heat L\u00b0 continue simmering 20m stirring occasionally - let flavors meld together"],"notes":[],"id":"sauces-seasonings--southern-bbq-sauce","category":"Sauces & Seasonings","categorySlug":"sauces-seasonings"},{"title":"Red Enchilada Sauce","slug":"red-enchilada-sauce","ingredients":["2 1/2 Cup tomato sauce","2 Cup beef broth (low sodium)","1/4 Cup chili powder","3 T veggie oil","2 T Flour","1 T cumin","1 Clv minced garlic","1/2 Tsp dried oregano","Pinch of salt"],"instructions":["Whisk together oil, flour, chili powder, cumin, & oregano over M\u00b0 in a saucepan 2m","Add broth, garlic, salt, & tomato sauce","Simmer ~15m stirring occasionally"],"notes":[],"id":"sauces-seasonings--red-enchilada-sauce","category":"Sauces & Seasonings","categorySlug":"sauces-seasonings"},{"title":"Old Fashioned BBQ Sauce (~2c)","slug":"old-fashioned-bbq-sauce-2c","ingredients":["1 Cup ketchup","1/2 Cup molasses","1/4 Cup vinegar","1/4C dijon","2 T worcestershire","1 T garlic powder","1/4 T cayenne","1/4 T red devil hot sauce"],"instructions":["In M bowl whisk all ingredients together until well combined"],"notes":[],"id":"sauces-seasonings--old-fashioned-bbq-sauce-2c","category":"Sauces & Seasonings","categorySlug":"sauces-seasonings"},{"title":"Taco Seasoning","slug":"taco-seasoning","ingredients":["1 T chili powder","2 Tsp ground cumin","1 Tsp paprika","1 Tsp S+P","1/2 Tsp ea garlic powder, onion powder, oregano","Pinch red pepper flakes"],"instructions":["Combine & mix all ingredients, Viola"],"notes":[],"id":"sauces-seasonings--taco-seasoning","category":"Sauces & Seasonings","categorySlug":"sauces-seasonings"},{"title":"Green Goddess Dressing","slug":"green-goddess-dressing","ingredients":["1 Cup plain greek yogurt","1 Cup parsley","1 Cup mint","1 Cup dill","1 Cup tarragon","2 T chives","2 T lemon juice","1/2 Tsp lemon zest","1 T EVOO","2 T capers or anchovy paste","1 Clv garlic","1/4 Tsp salt","1/4 Tsp pepper"],"instructions":["Put all ingredients in a food processor & pulse until well mixed"],"notes":[],"id":"sauces-seasonings--green-goddess-dressing","category":"Sauces & Seasonings","categorySlug":"sauces-seasonings"},{"title":"Alabama White BBQ Sauce","slug":"alabama-white-bbq-sauce","ingredients":["1 1/2 Cup mayo","2 T ACV","1 T horseradish","1 T lemon juice","2 Tsp worcestershire","1 Tsp dijon","1 Tsp white pepper","1 Tsp salt","1/2 Tsp garlic powder","1/2 Tsp onion powder","1/2 Tsp cayenne pepper","1 T brown sugar"],"instructions":["Whisk everything together","Adjust as needed"],"notes":[],"id":"sauces-seasonings--alabama-white-bbq-sauce","category":"Sauces & Seasonings","categorySlug":"sauces-seasonings"},{"title":"Tzatziki Sauce","slug":"tzatziki-sauce","ingredients":["1/2C finely grated cucumber*","1 Cup plain whole milk greek yogurt","1 T lemon juice","1/2 T EVOO","1 Clv grated garlic","1/2 Tsp salt (sea)","1 T chopped dill"],"instructions":["Squeeze excess water from cucumbers","Mix all ingredients","Cover & refridgerate 2hr","*Cheese cloth works best to get the water out w/o losing cucumbers"],"notes":[],"id":"sauces-seasonings--tzatziki-sauce","category":"Sauces & Seasonings","categorySlug":"sauces-seasonings"},{"title":"Teriyaki Sauce","slug":"teriyaki-sauce","ingredients":["1/2C tamari or low sodium soy sauce","1/4C brown sugar","1 1/2 Tsp minced ginger","1 Tsp minced garlic","1 T honey","1 Tsp sesame oil","3 T mirin","1/4C + water - mix to make slurry","3 T cornstarch"],"instructions":["Mix all ingredients in saucepan over M\u00b0","Bring to a boil, lower heat","Simmer until desired thickness"],"notes":[],"id":"sauces-seasonings--teriyaki-sauce","category":"Sauces & Seasonings","categorySlug":"sauces-seasonings"},{"title":"Fish Taco Sauce","slug":"fish-taco-sauce","ingredients":["1/2 Cup sour cream","1/3 Cup mayo","2 T lime juice","1 Tsp garlic powder","2 Tsp sriracha"],"instructions":["Whisk (or stir, w/fork) together all ingredients until smooth & well combined"],"notes":[],"id":"sauces-seasonings--fish-taco-sauce","category":"Sauces & Seasonings","categorySlug":"sauces-seasonings"},{"title":"Fish tacos","slug":"fish-tacos","ingredients":[],"instructions":["Preheat 425\u00b0","Cook 25-28m","Flip after 15m"],"notes":[],"id":"sauces-seasonings--fish-tacos","category":"Sauces & Seasonings","categorySlug":"sauces-seasonings"}]},{"name":"Desserts & Baked Goods","slug":"desserts-baked-goods","recipes":[{"title":"Jammy Dodgers","slug":"jammy-dodgers","ingredients":["4 Cup flour","1/2C & 1T or 20T powdered sugar","2 Tsp salt","1 Tsp baking powder","1 Cup unsalted butter (cut into small pieces)","1/2 Cup heavy whipping cream","2 Lrg eggs","2 Lrg egg yolks","2 T vanilla bean paste","6Oz jam of choice","1 Cup powdered sugar (dusting)"],"instructions":["Add flour, sugar, salt, & baking powder in food processor w/butter pulse until like sand","Gently whisk the cream, eggs/yolks, & vanilla bean","With the food processor running, slowly pour in egg mix & mix & stop as soon as its combined","Pour onto lightly floured surface & bring mix into a ball","Cover in plastic wrap & keep in fridge 24hrs","Next Day:","Preheat 375\u00b0 & let dough sit at 15m","Heavily dust work surface in flour & roll dough out until its 1/4\" thick","Use a 2\" cookie cutter & on half of them cut out a 1/4\" hole in the center","Line baking sheet w/parchment & bake 10-12m","Cool completely, add a small dollop of jam to the cookie halves w/o a hole","Carefully place the other halves w/holes on top & gently twist","Return completed cookies to oven 5m to help them stick together","Allow them time to cool","Dust tops w/powdered sugar"],"notes":[],"id":"desserts-baked-goods--jammy-dodgers","category":"Desserts & Baked Goods","categorySlug":"desserts-baked-goods"},{"title":"Fruit Trifle","slug":"fruit-trifle","ingredients":["1 Bundt pan angel food cake","5-6C fresh fruit (washed + prepped)","1 1/2C heavy whipping cream","1/2C powdered sugar","2 Tsp vanilla extract","2 2/3C milk (divided: 2c + 2/3c)","1/2C sugar","1/4C cornstarch","1/4+ Salt (vanilla pudding)","2 T vanilla extract","1 Large egg"],"instructions":["Bring 2c milk to a boil in a saucepan @ M\u00b0","Combine sugar, starch, & salt in a large mixing bowl","Gradually whisk remaining 2/3c milk into bowl","Whisk till smooth, add egg, whisk till smooth","Slowly add boiling milk to the bowl stirring constantly, then back to saucepan to simmer, cook until","Thickened","Remove from heat & stir in vanilla","Transfer to heatproof container press plastic wrap directly on top of pudding","Store in the fridge until chilled completely","Add heavy cream to mixing bowl & beat w/electric mixers on H 5-10s","Add powdered sugar & vanilla","Continue mixing until stiff peaks form","How to assemble fruit trifle:","Tear the angel food cake into chunks","Put a layer of cake at the bottom of the dish youre using for trifle","Scoop several spoonfuls of pudding onto cake","Add an assortment of prepared fruit","Then a layer of whipped cream","Repeat process until the dish is filled","Keep refrigerated until ready to serve"],"notes":[],"id":"desserts-baked-goods--fruit-trifle","category":"Desserts & Baked Goods","categorySlug":"desserts-baked-goods"},{"title":"Fruity Pebble Rice Krispies Treats","slug":"fruity-pebble-rice-krispies-treats","ingredients":["5 T unsalted butter*","2 Cup mini marshmallows","1/4 T salt","1 Tsp vanilla","4 Cup Fruity P","2 Cup Rice Krispies"],"instructions":["Spray a 9x9 pan w/pam then line w/parchment paper - leave extra over side of pan","Remove 2 1/2c from box & set aside","Melt butter over low\u00b0 in a large nonstick pot","Once melted, add bag(5c) of marshmallows to pot","Melt the marshmallows over L\u00b0 stir constantly","Remove from heat add vanilla & salt, stir","Fold in the cereals gently","Add set aside marshmallows to mix","Mix well, but gently to not break cereal","Pour into pan, spray hands lightly w/pam","Carefully press into pan","Press into an even layer","Let cool ~1hr lift out of pan & cut","*You can use salted butter, just don't add the 1/4t salt"],"notes":[],"id":"desserts-baked-goods--fruity-pebble-rice-krispies-treats","category":"Desserts & Baked Goods","categorySlug":"desserts-baked-goods"},{"title":"Ooey Gooey Monster Cookie","slug":"ooey-gooey-monster-cookie","ingredients":["1 Box white cake mix","1/2C softened butter","1/2 Tsp vanilla","8Oz softened cream cheese","1 Egg","1/4-1/3C powdered sugar","Neon food coloring","Candy eyeballs"],"instructions":["Preheat oven 350\u00b0, grease cookie sheet","Using electric mixer beat vanilla, egg, & cream cheese until fluffy","Mix in cake mix","Divide batter into bowls for coloring","Make however many colors & chill 30m","Roll into balls & roll in powdered sugar","Place on cookie sheet & slightly flatten balls","Bake 10-12m","Add eyeballs while cookies are still warm","Place on cooling rack 10-15m"],"notes":[],"id":"desserts-baked-goods--ooey-gooey-monster-cookie","category":"Desserts & Baked Goods","categorySlug":"desserts-baked-goods"},{"title":"Chippy Peanut Butter Cookies","slug":"chippy-peanut-butter-cookies","ingredients":["1 Cup softened butter","1 Cup creamy peanut butter","1 Cup sugar","1 Cup packed brown sugar","2 L room\u00b0 eggs","1 Tsp vanilla","2 1/4 Cup Flour","2 Tsp baking soda","1/4 Tsp salt","1(11Oz)pkg pb & choc chips"],"instructions":["Cream together butter, pb, & sugars until light & fluffy ~5-7m + Preheat 350\u00b0","In a seperate bowl combine flour, baking soda, & salt","Add eggs & vanilla to pb mix","Slowly add flour mix into pb mix & mix well","Stir in chips","Drop rounded Tspoonfuls onto ungreased baking sheets","Bake ~12-15m cool 2m, transfer to rack to cool completely","Pumpkin Cheesecake Cookies"],"notes":[],"id":"desserts-baked-goods--chippy-peanut-butter-cookies","category":"Desserts & Baked Goods","categorySlug":"desserts-baked-goods"},{"title":"Pumpkin Cheesecake Cookies","slug":"pumpkin-cheesecake-cookies","ingredients":["6Oz cold cream cheese (cheesecake)","3 T sugar (filling)","1/2 Tsp vanilla","1/4C sugar (spiced)","1/2 Tsp pumpkin pie spice (sugar)","1/2C libbys canned pumpkin puree","Squeeze out extra moisture down to a 1/4c","1 3/4C leveled flour","1 T pumpkin pie spice","1/2 Tsp baking powder & soda","1/2 Tsp salt","3/4C soft unsalted butter","1 Cup light brown sugar","2 Room\u00b0 egg yolks","2 Tsp vanilla"],"instructions":["Instructions: Cheesecake Filling:","Line cookie sheet w/parchment paper","Using an electric mix M/H\u00b0 mix cream cheese, sugar, & vanilla until fluffy & sugar is dissolved","Scoop the filling into 16-2T portions onto baking sheet, then freeze until very firm","Spiced sugar:","Whisk sugar & spice until well combined","Cookies:","Preheat 350\u00b0 & line 2 cookie sheets w/parchment paper","Whisk flour, pumpkin pie spice, baking powder/soda, & salt in med bowl","Using an electric mixer cream the butter, & brown sugar on high until fluffy ~2m","Add egg yolks & vanilla mix ~1m on M spd until pale yellow & fluffy","Add the dried out pumpkin puree & mix on M","Slowly add dry mix to pumpkin mix on Low speed","Once combine portion the dough into 16-2T balls","Keep the cheesecake balls in freezer until ready to add to dough","Slightly flatten out each pumpkin ball & place a frozen cheesecake ball in the center","Close the cc ball inside & roll back into a ball making sure the c.c. is completely covered","Roll your completed cookie balls in the spiced sugar","Place 6 cookie balls on the prepped cookie sheets, bake 12-13m","Let cool on baking sheet 10m then transfer to cooling rack until completely cool"],"notes":[],"id":"desserts-baked-goods--pumpkin-cheesecake-cookies","category":"Desserts & Baked Goods","categorySlug":"desserts-baked-goods"},{"title":"Brownies","slug":"brownies","ingredients":["1 1/4C sugar","3/4C flour","2/3C cocoa powder (sift if lumpy)","1/2C powdered sugar","1/2C dark chocolate chips*","3/4 Tsp salt","2 Large eggs","1/2C canola or olive oil","2 T water","1/2 Tsp vanilla"],"instructions":["Preheat 325\u00b0 lightly pam 8x8 dish & line w/parchment paper, spray pam on paper too","In medium bowl combine sugar, flour, cocoa powder, powdered sugar, choc chips, & salt","In large bowl whisk together eggs, oil, water, & vanilla","Sprinkle dry mix into large bowl stir until just combined","Pour into baking dish smooth top w/spatula","Bake 40-48m ~toothpick test","Cool completely before cutting","*Can add 1/4c - 1/2c of nuts if preferred"],"notes":[],"id":"desserts-baked-goods--brownies","category":"Desserts & Baked Goods","categorySlug":"desserts-baked-goods"},{"title":"Peanut Butter Blossoms","slug":"peanut-butter-blossoms","ingredients":["1 3/4 C flour","1 T baking soda","1/2 T salt","1/2 C softened unsalted butter","3/4 C smooth peanut butter","1/2 C packed brown sugar","1/4 C sugar + more for rolling","1 L egg","2 T milk","1 T vanilla","Kisses for topping"],"instructions":["Preheat oven @ 375\u00b0 & line 2L baking sheets w/parchment","Whisk dry mix together in S bowl","Using a hand mixer on M/H spd beat butter & peanut butter until smooth","Add sugars until light & fluffy, beat in egg","Add milk & vanilla then gradually add dry mix & mix on L speed","Pour some sugar on a plate, roll 2T of dough into ball then roll in sugar & place on baking sheet 2\" apart","Bake ~10m until puffed (they wont brown)","Immediately out of the oven top w/kiss","Let cool ~10m"],"notes":[],"id":"desserts-baked-goods--peanut-butter-blossoms","category":"Desserts & Baked Goods","categorySlug":"desserts-baked-goods"},{"title":"Classic Spritz Cookies","slug":"classic-spritz-cookies","ingredients":["1 C room\u00b0 unsalted butter","1/2 C sugar","1 L egg","1 T vanilla","1/2 T salt","2 1/4 C flour (spooned & leveled)","Red & green coloring & sprinkles"],"instructions":["Preheat @ 400\u00b0 line 2 baking sheets w/parchment","Beat butter & sugar w/electric mixer on M until creamy","Beat in egg, vanilla, & salt","Reduce speed to L & gradually mix in flour until just combined","Divide dough into 1/3s & color 2/3s","Cover dough w/plastic wrap","Press white dough into desired shape through a cookie press on baking sheet","Repeat w/red & green & decorate","Bake in batches, until dry & set, 6-9m","Cool on baking sheets ~1m then transfer to cooling racks"],"notes":[],"id":"desserts-baked-goods--classic-spritz-cookies","category":"Desserts & Baked Goods","categorySlug":"desserts-baked-goods"},{"title":"Japanese Cheesecake","slug":"japanese-cheesecake","ingredients":["5 Egg whites","1/4 T cream of tartar (or vinegar or lemon juice)","1/4 C fine granulated sugar (not powdered)","5 Egg yolks","6 Oz cream cheese","1/4 C butter","1/2 C milk","1/4 C fine sugar","2 T corn starch","1/4 C flour","1/2 T vanilla","Optional: strawberries, matcha powder, caramel, etc."],"instructions":["Separate 5 egg whites & yolks","Place the butter, cream cheese, & 1/4 c of fine sugar in a pot on low heat & allow it to melt & mix","Mix until smooth, remove from heat & add yolks gently mix until smooth","Add cornstarch & flour, mix gently again until no clumps","Add milk & vanilla, mix until smooth & liquidy","Set badder aside & beat egg whites into stiff peaks","Preheat oven @ 330\u00b0 & prepare a bain-marie by putting water in a deep rectangular baking pan","Place in the oven","Place parchment paper in the bottom of baking pan - this makes 1:8\" cake or 2:6\" cakes","Also cut a long rectangular strip for sides of pan","Once you've got stiff peaks place a large spoonful of egg whites into badder & mix","Repeat above step 2 more times","Try not to over mix, pour badder into egg whites & fold together","Pour into pan(s)","Bake bain-marie style 25m","Allow time for it to rise then crack open oven door slightly 10s lower temp ~248\u00b0-265\u00b0","Bake 45m","Allow cake to rest in the oven after bake 10m"],"notes":[],"id":"desserts-baked-goods--japanese-cheesecake","category":"Desserts & Baked Goods","categorySlug":"desserts-baked-goods"},{"title":"Brown Butter Chocolate Chip Cookies","slug":"brown-butter-chocolate-chip-cookies","ingredients":["10 T salted butter browned","1 1/2 C flour leveled","3/4 Tsp baking soda","1/4 Tsp salt","2/3 C packed light brown sugar","1/3 C sugar","1 L room\u00b0 egg","1 T milk","1 Tsp vanilla","8Oz dark chocolate (coarsely chopped)","1/2 C semisweet chocolate chips"],"instructions":["Brown the butter then immediately pour into mixing bowl & let cool ~20-30m (till slightly warmer than","Room) 90-98\u00b0","Whisk together flour, baking soda, & salt until well blended","Combine butter & sugars w/spatula (thick wet sand)","Add egg, milk, & vanilla mix until creamy","Fold flour into butter mix, before flour is fully incorporated, add chocolate chunks & chips until evenly","Distributed","Cover bowl & refrigerate dough 1-4hr","Preheat @ 375\u00b0 & line 2 baking sheets w/parchment","Portion out dough into ~1/4-2oz balls (smoothed out)","Space balls 3\" apart & press a few extra pieces of chocolate (don't flatten)","Bake 8-10m until golden on top & browned edges","Cool on sheets 2m, then carefully transfer to wire rack to cool completely","How to Brown Butter:","Melt butter in a light-colored 1 quart stainless steel saucepan over ML\u00b0","Stir until completely melted","Increase heat to M\u00b0 & allow butter to come to a boil, stirring constantly","It will bubble & crackle as its water content evaporates","Continue stirring until crackling noises begins to fade & bubbles subside 7-10m","A dense foam will form & color will progress from golden, to tany to brown","The milk solids at the bottom will be amber once you smell a nutty aroma & see lil brown bits as you stir,","Remove from heat & pour into a heatproof bowl"],"notes":[],"id":"desserts-baked-goods--brown-butter-chocolate-chip-cookies","category":"Desserts & Baked Goods","categorySlug":"desserts-baked-goods"},{"title":"Pumpkin Pie","slug":"pumpkin-pie","ingredients":["9\" Pie crust","3/4C sugar","1 Tsp cinnamon","1/2 Tsp salt & ground ginger","1/4 Tsp ground clove","2 L eggs","15Oz canned pumpkin","12Oz evaporated milk"],"instructions":["Preheat oven 425\u00b0","Beat eggs & pumpkin","Combine spices in seperate bowl then add to pumpkin mix","Gradually stir in milk then carefully pour in pan","Bake @425\u00b0 for 15m then 40-50m @ 350\u00b0","Its done when the center jiggles a TINY bit when moved, allow it to cool"],"notes":["Cook time: 1 hr 35 m"],"id":"desserts-baked-goods--pumpkin-pie","category":"Desserts & Baked Goods","categorySlug":"desserts-baked-goods"},{"title":"Whipped Cream","slug":"whipped-cream","ingredients":["2 Cup very cold heavy whipping cream","1/2C sifted powdered sugar","1 Tsp vanilla"],"instructions":["Put large mixing bowl in freezer 10-15m","Once chilled add ingredients to bowl","Using a whisk attachment beat mix starting on low speed, increasing slowly to high until mix is firm","Using a rubber spatula scrape down the sides & beat some more 1-1 1/2m"],"notes":["Cook time: 5 m"],"id":"desserts-baked-goods--whipped-cream","category":"Desserts & Baked Goods","categorySlug":"desserts-baked-goods"},{"title":"Xmas Pinwheel Cookies","slug":"xmas-pinwheel-cookies","ingredients":["2 1/4C flour","1 Tsp baking powder","1/2 Tsp salt","1C soft unsalted butter","1C sugar","1 L egg","3/4 Tsp almond or vanilla","Red food coloring & sprinkles"],"instructions":["Whisk flour, baking powder, & salt","Using a handheld mixer on M/H speed beat butter & sugar until light & fluffy 2-3m","Add egg w/almond or sugar mix until incorporated then the almond or vanilla","Add dry ingredients & beat on M/L speed until just combined","Divide dough in half & add food coloring to 1/2","Roll each cookie dough into a square about 1/2\" thick & wrap in plastic","Refrigerate until firm -at least 30m","Place red dough between 2 sheets of parchment & roll to a rectangle ~1/4\" thick","Do same w/white dough","Take top sheet off each dough","Place white dough facedown onto red & gently press to seal them together","Remove top parchment & trim sides","With long side facing you, use bottom sheet to tightly roll dough into a log","Wrap in plastic & refrigerate until firm","Preheat 375\u00b0 line baking sheets w/parchment","Slice log into 1/4\" rounds & place on sheets","Bake 8-10m until edges just begin to brown","Cool on sheets then transfer to racks"],"notes":[],"id":"desserts-baked-goods--xmas-pinwheel-cookies","category":"Desserts & Baked Goods","categorySlug":"desserts-baked-goods"},{"title":"Quick & Easy Piping Frosting","slug":"quick-easy-piping-frosting","ingredients":["1/4 Cup room\u00b0 butter","1 Cup sifted powdered sugar","3/4 Tsp vanilla","1 T milk","1-2 Drops food coloring"],"instructions":["Beat softened butter until smooth","Gradually add sugar","Add vanilla & milk beat 3-4m","Add food coloring until solid in color"],"notes":[],"id":"desserts-baked-goods--quick-easy-piping-frosting","category":"Desserts & Baked Goods","categorySlug":"desserts-baked-goods"}]},{"name":"Breakfast","slug":"breakfast","recipes":[{"title":"Fluffy Pancakes","slug":"fluffy-pancakes","ingredients":["2 C flour","1/4 C sugar","4 T baking powder","1/4 T baking soda","1/2 T salt","1 3/4 C milk","1/4 C butter (melted & cooled)","2 T vanilla","1 L egg"],"instructions":["Combine together dry ingredients in a large bowl, make a well in the center","Add wet ingredients in well","Whisk the wet ingredients together first","Gently fold the wet & dry then whisk till mostly smooth - badder will be thick","Set aside & heat up pan or griddle L/M\u00b0","Lightly butter pan, pour 1/4c on pan & gently spread into a circle","When bubbles form & the underside is golden flip","END OF RECIPE COLLECTION","Total Recipes: 80+ Categories: Beef, Chicken, Seafood, Other Dinners, Sides, Sauces, Desserts, Breakfast"],"notes":[],"id":"breakfast--fluffy-pancakes","category":"Breakfast","categorySlug":"breakfast"}]}]}</script>
+  <script>
+(() => {
+  const $ = (sel) => document.querySelector(sel);
+  const data = JSON.parse(document.getElementById('recipe-data').textContent);
+
+  const searchEl = $('#search');
+  const catEl = $('#category');
+  const tocEl = $('#tocGrid');
+  const quickEl = $('#quicknav');
+  const contentEl = $('#content');
+  const countRecipesEl = $('#countRecipes');
+  const countCatsEl = $('#countCats');
+  const genEl = $('#generated');
+
+  const categories = data.categories || [];
+
+  function slugify(s){
+    return (s||'').toLowerCase()
+      .replace(/&/g,'and')
+      .replace(/[^a-z0-9]+/g,'-')
+      .replace(/(^-|-$)/g,'')
+      .slice(0,80);
+  }
+
+  // Flatten + ensure ids
+  const allCategories = categories.map(c => {
+    const catSlug = c.slug || slugify(c.name);
+    const recipes = (c.recipes || []).map((r, i) => {
+      const id = r.id || (catSlug + '-' + (r.slug || slugify(r.title || ('recipe-'+i))));
+      return {
+        ...r,
+        id,
+        category: c.name,
+        categorySlug: catSlug,
+        slug: r.slug || slugify(r.title || id),
+        ingredients: r.ingredients || [],
+        instructions: r.instructions || [],
+        notes: r.notes || []
+      };
+    });
+    return { ...c, slug: catSlug, recipes };
+  });
+
+  const totalRecipes = allCategories.reduce((n,c)=> n + (c.recipes?.length||0), 0);
+  countRecipesEl.textContent = totalRecipes.toString();
+  countCatsEl.textContent = allCategories.length.toString();
+  genEl.textContent = (data.meta?.generated || '');
+
+  // Populate category dropdown
+  function populateCategoryFilter(){
+    catEl.innerHTML = '';
+    const opt0 = document.createElement('option');
+    opt0.value = '';
+    opt0.textContent = 'All categories';
+    catEl.appendChild(opt0);
+
+    for (const c of allCategories){
+      const opt = document.createElement('option');
+      opt.value = c.slug;
+      opt.textContent = c.name;
+      catEl.appendChild(opt);
+    }
+  }
+
+  function escapeHtml(s){
+    return (s ?? '').toString().replace(/[&<>"']/g, (ch) => (
+      ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])
+    ));
+  }
+
+  function normalizeLine(s){
+    return (s ?? '').toString().trim().replace(/^(-\s+|•\s+)/, '').trim();
+  }
+
+  // Split a "Penne alla Vodka"-style chicken addendum into structured blocks
+  function splitChickenAddendum(lines){
+    const cleaned = (lines || []).map(normalizeLine).filter(Boolean);
+
+    const idxBrine = cleaned.findIndex(x => /^how to brine chicken:?$/i.test(x));
+    const idxBaked = cleaned.findIndex(x => /^baked chicken:?$/i.test(x));
+    if (idxBrine === -1 && idxBaked === -1) return null;
+
+    const main = [];
+    const chicken = { brine: [], bakedIngredients: [], bakedInstructions: [] };
+
+    for (let i=0;i<cleaned.length;i++){
+      if (i === idxBrine || i === idxBaked) break;
+      main.push(cleaned[i]);
+    }
+
+    // Brine steps
+    if (idxBrine !== -1){
+      const start = idxBrine + 1;
+      const end = (idxBaked !== -1 ? idxBaked : cleaned.length);
+      chicken.brine = cleaned.slice(start, end).filter(Boolean);
+    }
+
+    // Baked chicken
+    if (idxBaked !== -1){
+      let i = idxBaked + 1;
+      // optional "ingredients:" label
+      if (i < cleaned.length && /^ingredients:?$/i.test(cleaned[i])) i++;
+      while (i < cleaned.length && !/^instructions:?$/i.test(cleaned[i]) && cleaned[i]){
+        // stop if another heading
+        if (/^[a-z].*:$/i.test(cleaned[i])) break;
+        chicken.bakedIngredients.push(cleaned[i]);
+        i++;
+      }
+      // skip "instructions:"
+      if (i < cleaned.length && /^instructions:?$/i.test(cleaned[i])) i++;
+      while (i < cleaned.length){
+        if (/^[a-z].*:$/i.test(cleaned[i])) break;
+        chicken.bakedInstructions.push(cleaned[i]);
+        i++;
+      }
+    }
+
+    return { main, chicken };
+  }
+
+  function buildRecipeText(r){
+    const parts = [];
+    parts.push(r.title);
+    parts.push('');
+    if (r.ingredients?.length){
+      parts.push('Ingredients:');
+      for (const i of r.ingredients) parts.push('- ' + i);
+      parts.push('');
+    }
+
+    // Directions + chicken addendum
+    const split = splitChickenAddendum(r.instructions);
+    const mainSteps = split ? split.main : (r.instructions || []).map(normalizeLine).filter(Boolean);
+
+    if (mainSteps.length){
+      parts.push('Directions:');
+      mainSteps.forEach((s, idx) => parts.push((idx+1) + '. ' + s));
+      parts.push('');
+    }
+
+    if (split){
+      parts.push('Chicken (optional):');
+      if (split.chicken.brine?.length){
+        parts.push('How to Brine Chicken:');
+        split.chicken.brine.forEach(x => parts.push('- ' + x));
+        parts.push('');
+      }
+      if (split.chicken.bakedIngredients?.length || split.chicken.bakedInstructions?.length){
+        parts.push('Baked Chicken:');
+        if (split.chicken.bakedIngredients?.length){
+          parts.push('Ingredients:');
+          split.chicken.bakedIngredients.forEach(x => parts.push('- ' + x));
+        }
+        if (split.chicken.bakedInstructions?.length){
+          parts.push('Instructions:');
+          split.chicken.bakedInstructions.forEach(x => parts.push('- ' + x));
+        }
+        parts.push('');
+      }
+    }
+
+    if (r.notes?.length){
+      parts.push('Notes:');
+      for (const n of r.notes) parts.push('- ' + normalizeLine(n));
+      parts.push('');
+    }
+    return parts.join('\n');
+  }
+
+  async function copyRecipe(r){
+    const text = buildRecipeText(r);
+    try{
+      await navigator.clipboard.writeText(text);
+      toast('Copied to clipboard');
+    } catch {
+      // fallback
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast('Copied to clipboard');
+    }
+  }
+
+  function toast(msg){
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(window.__toastT);
+    window.__toastT = setTimeout(()=>t.classList.add('hidden'), 1400);
+  }
+
+  function renderTOC(cats){
+    tocEl.innerHTML = '';
+    quickEl.innerHTML = '';
+        let qi = 0;
+for (const c of (cats || [])){
+      const col = document.createElement('div');
+      col.className = 'toc-col';
+      col.innerHTML = `<h3>${escapeHtml(c.name)}</h3>`;
+      for (const r of (c.recipes || [])){
+        const a = document.createElement('a');
+        a.href = `#${r.id}`;
+        a.textContent = r.title;
+        col.appendChild(a);
+      }
+      tocEl.appendChild(col);
+
+      const q = document.createElement('a');
+      q.href = `#cat-${c.slug}`;
+      q.textContent = c.name;
+            if (qi > 0) quickEl.appendChild(document.createTextNode(' · '));
+      quickEl.appendChild(q);
+      qi++;
+}
+  }
+
+  function renderRecipeCard(r){
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.id = r.id;
+
+    const head = document.createElement('div');
+    head.className = 'card-head';
+
+    const t = document.createElement('div');
+    t.innerHTML = `<h3>${escapeHtml(r.title)}</h3><div class="muted">${escapeHtml(r.category)}</div>`;
+
+    const act = document.createElement('div');
+    act.className = 'mini-actions';
+
+    const copyBtn = document.createElement('button');
+    copyBtn.className = 'mini';
+    copyBtn.textContent = 'Copy';
+    copyBtn.onclick = () => copyRecipe(r);
+
+    const printBtn = document.createElement('button');
+    printBtn.className = 'mini';
+    printBtn.textContent = 'Print';
+    printBtn.onclick = () => { location.hash = '#' + r.id; window.print(); };
+
+    act.appendChild(copyBtn);
+    act.appendChild(printBtn);
+
+    head.appendChild(t);
+    head.appendChild(act);
+
+    const blocks = document.createElement('div');
+    blocks.className = 'blocks';
+
+    const ing = document.createElement('div');
+    ing.className = 'block';
+    ing.innerHTML = `<h4>Ingredients</h4>`;
+    if (r.ingredients?.length){
+      const ul = document.createElement('ul');
+      for (const item of r.ingredients){
+        const li = document.createElement('li');
+        li.textContent = item;
+        ul.appendChild(li);
+      }
+      ing.appendChild(ul);
+    } else {
+      const p = document.createElement('div');
+      p.className = 'muted';
+      p.textContent = 'No ingredients listed.';
+      ing.appendChild(p);
+    }
+
+    const inst = document.createElement('div');
+    inst.className = 'block';
+    inst.innerHTML = `<h4>Directions</h4>`;
+
+    const split = splitChickenAddendum(r.instructions);
+    const mainSteps = split ? split.main : (r.instructions || []).map(normalizeLine).filter(Boolean);
+
+    if (mainSteps.length){
+      const ol = document.createElement('ol');
+      for (const s of mainSteps){
+        const li = document.createElement('li');
+        li.textContent = s;
+        ol.appendChild(li);
+      }
+      inst.appendChild(ol);
+    } else {
+      const p = document.createElement('div');
+      p.className = 'muted';
+      p.textContent = 'No directions listed.';
+      inst.appendChild(p);
+    }
+
+    // Chicken section (optional)
+    if (split){
+      const h = document.createElement('div');
+      h.className = 'step-heading';
+      h.textContent = 'Chicken (optional)';
+      inst.appendChild(h);
+
+      if (split.chicken.brine?.length){
+        const sh = document.createElement('div');
+        sh.className = 'subheading';
+        sh.textContent = 'How to Brine Chicken';
+        inst.appendChild(sh);
+
+        const ul = document.createElement('ul');
+        ul.className = 'step-bullets';
+        for (const s of split.chicken.brine){
+          const li = document.createElement('li');
+          li.textContent = s;
+          ul.appendChild(li);
+        }
+        inst.appendChild(ul);
+      }
+
+      const hasBaked = (split.chicken.bakedIngredients?.length || split.chicken.bakedInstructions?.length);
+      if (hasBaked){
+        const sh2 = document.createElement('div');
+        sh2.className = 'subheading';
+        sh2.textContent = 'Baked Chicken';
+        inst.appendChild(sh2);
+
+        if (split.chicken.bakedIngredients?.length){
+          const lab = document.createElement('div');
+          lab.className = 'muted';
+          lab.style.marginTop = '6px';
+          lab.textContent = 'Ingredients';
+          inst.appendChild(lab);
+
+          const ul2 = document.createElement('ul');
+          for (const s of split.chicken.bakedIngredients){
+            const li = document.createElement('li');
+            li.textContent = s;
+            ul2.appendChild(li);
+          }
+          inst.appendChild(ul2);
+        }
+
+        if (split.chicken.bakedInstructions?.length){
+          const lab2 = document.createElement('div');
+          lab2.className = 'muted';
+          lab2.style.marginTop = '6px';
+          lab2.textContent = 'Instructions';
+          inst.appendChild(lab2);
+
+          const ul3 = document.createElement('ul');
+          for (const s of split.chicken.bakedInstructions){
+            const li = document.createElement('li');
+            li.textContent = s;
+            ul3.appendChild(li);
+          }
+          inst.appendChild(ul3);
+        }
+      }
+    }
+
+    blocks.appendChild(ing);
+    blocks.appendChild(inst);
+
+    card.appendChild(head);
+    card.appendChild(blocks);
+
+    if (r.notes?.length){
+      const note = document.createElement('div');
+      note.className = 'note';
+      note.innerHTML = `<div style="font-weight:800;margin-bottom:6px">Notes</div>`;
+      const ul = document.createElement('ul');
+      for (const n of r.notes){
+        const li = document.createElement('li');
+        li.textContent = normalizeLine(n);
+        ul.appendChild(li);
+      }
+      note.appendChild(ul);
+      card.appendChild(note);
+    }
+
+    return card;
+  }
+
+  function renderContent(cats){
+    contentEl.innerHTML = '';
+    for (const c of (cats || [])){
+      const cat = document.createElement('div');
+      cat.className = 'cat';
+      cat.id = `cat-${c.slug}`;
+
+      const title = document.createElement('div');
+      title.className = 'cat-title';
+      title.innerHTML = `<h2>${escapeHtml(c.name)}</h2><div class="count">${(c.recipes||[]).length} recipe(s)</div>`;
+      cat.appendChild(title);
+
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      for (const r of (c.recipes || [])){
+        grid.appendChild(renderRecipeCard(r));
+      }
+      cat.appendChild(grid);
+      contentEl.appendChild(cat);
+    }
+  }
+
+  function applyFilters(){
+    const q = (searchEl.value || '').trim().toLowerCase();
+    const cat = catEl.value;
+
+    const filtered = allCategories
+      .filter(c => !cat || c.slug === cat)
+      .map(c => {
+        if (!q) return c;
+        const recs = (c.recipes || []).filter(r => {
+          const hay = [
+            r.title,
+            ...(r.ingredients || []),
+            ...(r.instructions || []),
+            ...(r.notes || [])
+          ].join('\n').toLowerCase();
+          return hay.includes(q);
+        });
+        return { ...c, recipes: recs };
+      })
+      .filter(c => (c.recipes || []).length);
+
+    renderTOC(filtered);
+    renderContent(filtered);
+  }
+
+  // Buttons
+  $('#btnToc').onclick = () => document.getElementById('toc').scrollIntoView({behavior:'smooth'});
+  $('#btnPrint').onclick = () => window.print();
+
+  populateCategoryFilter();
+  applyFilters();
+
+  searchEl.addEventListener('input', applyFilters);
+  catEl.addEventListener('change', applyFilters);
+
+})();
+</script>
+</body>
+</html>
